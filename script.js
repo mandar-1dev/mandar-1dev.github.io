@@ -1,5 +1,7 @@
 /* ═══════════════════════════════════════════
    MANDAR SURYAVANSHI — PORTFOLIO JS
+   + Smooth-scroll easing, nav indicator,
+     back-to-top, richer reveal transitions
 ═══════════════════════════════════════════ */
 
 /* ── Scroll Progress Bar ── */
@@ -20,12 +22,18 @@ window.addEventListener('scroll', () => {
         count += Math.floor(Math.random() * 7) + 2;
         if (count >= 100) { count = 100; clearInterval(iv); }
         percent.textContent = count + '%';
-        if (count === 100) setTimeout(() => loader.classList.add('hide'), 400);
+        if (count === 100) {
+            setTimeout(() => {
+                loader.classList.add('hide');
+                document.body.classList.add('loaded');
+            }, 400);
+        }
     }, 55);
 })();
 
 /* ── Touch Detection ── */
 const isTouchDevice = () => window.matchMedia('(hover:none)').matches;
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ── Custom Cursor ── */
 const cursor = document.getElementById('cursor');
@@ -38,6 +46,18 @@ if (!isTouchDevice() && cursor) {
         cursor.style.left = cx + 'px';
         cursor.style.top = cy + 'px';
     });
+    document.addEventListener('mousedown', () => cursor.classList.add('pressed'));
+    document.addEventListener('mouseup', () => cursor.classList.remove('pressed'));
+
+    /* grow the follower ring over anything clickable */
+    const hoverTargets = 'a, button, .stag, .pstag, [data-tilt]';
+    document.addEventListener('mouseover', e => {
+        if (e.target.closest(hoverTargets)) follower?.classList.add('hovering');
+    });
+    document.addEventListener('mouseout', e => {
+        if (e.target.closest(hoverTargets)) follower?.classList.remove('hovering');
+    });
+
     (function animF() {
         fx += (cx - fx) * 0.12;
         fy += (cy - fy) * 0.12;
@@ -139,18 +159,57 @@ document.querySelectorAll('.mob-link').forEach(l => {
     });
 });
 
-/* ── Smooth Scroll ── */
+/* ── Custom eased smooth scroll (consistent across browsers) ── */
+function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function smoothScrollTo(targetY, duration = 900) {
+    if (prefersReducedMotion()) { window.scrollTo(0, targetY); return; }
+    const startY = window.scrollY;
+    const diff = targetY - startY;
+    let startTime = null;
+
+    function step(timestamp) {
+        if (startTime === null) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        window.scrollTo(0, startY + diff * easeInOutCubic(progress));
+        if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+}
+
+/* ── Smooth Scroll (anchors) ── */
 document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
         const href = a.getAttribute('href');
         if (href === '#') return;
-        e.preventDefault();
         const target = document.querySelector(href);
         if (target) {
-            window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 10, behavior: 'smooth' });
+            e.preventDefault();
+            const destY = target.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 10;
+            smoothScrollTo(destY);
         }
     });
 });
+
+/* ── Back to top ── */
+const backToTop = document.getElementById('backToTop');
+if (backToTop) {
+    window.addEventListener('scroll', () => {
+        backToTop.classList.toggle('show', window.scrollY > window.innerHeight * .6);
+    }, { passive: true });
+    backToTop.addEventListener('click', () => smoothScrollTo(0, 800));
+}
+
+/* ── Hero scroll hint fades once the user starts scrolling ── */
+const scrollHint = document.querySelector('.hero-scroll-hint');
+if (scrollHint) {
+    window.addEventListener('scroll', () => {
+        scrollHint.classList.toggle('fade-out', window.scrollY > 80);
+    }, { passive: true });
+}
 
 /* ── Typing Effect ── */
 const phrases = [
@@ -180,6 +239,12 @@ const revealObs = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
 }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 document.querySelectorAll('.reveal-up,.reveal-left,.reveal-right').forEach(el => revealObs.observe(el));
+
+/* ── Timeline line grows in once its section is visible ── */
+const timelineObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); timelineObs.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.timeline-line').forEach(el => timelineObs.observe(el));
 
 /* ── Counter Animation ── */
 function animateCounter(el) {
@@ -215,6 +280,7 @@ document.querySelectorAll('.cgpa-fill').forEach(el => cgpaObs.observe(el));
 /* ── 3D Tilt ── */
 if (!isTouchDevice()) {
     document.querySelectorAll('[data-tilt]').forEach(card => {
+        card.addEventListener('mouseenter', () => card.classList.add('tilting'));
         card.addEventListener('mousemove', e => {
             const r = card.getBoundingClientRect();
             const x = e.clientX - r.left, y = e.clientY - r.top;
@@ -222,18 +288,48 @@ if (!isTouchDevice()) {
             const rX = -((y - r.height / 2) / (r.height / 2)) * 7;
             card.style.transform = `perspective(800px) rotateX(${rX}deg) rotateY(${rY}deg) translateY(-4px) scale(1.015)`;
         });
-        card.addEventListener('mouseleave', () => card.style.transform = '');
+        card.addEventListener('mouseleave', () => {
+            card.classList.remove('tilting');
+            card.style.transform = '';
+        });
     });
 }
 
-/* ── Active Nav ── */
+/* ── Active Nav + sliding indicator ── */
 const sections = document.querySelectorAll('section[id]');
 const navLinks = document.querySelectorAll('.nav-link');
-window.addEventListener('scroll', () => {
+const navIndicator = document.getElementById('navIndicator');
+const navLinksList = document.getElementById('navLinksList');
+
+function moveIndicatorTo(link) {
+    if (!navIndicator || !navLinksList || !link) return;
+    const listBox = navLinksList.getBoundingClientRect();
+    const linkBox = link.getBoundingClientRect();
+    navIndicator.style.width = linkBox.width + 'px';
+    navIndicator.style.transform = `translateX(${linkBox.left - listBox.left}px)`;
+    navIndicator.style.opacity = '1';
+}
+
+function updateActiveNav() {
     let current = '';
     sections.forEach(s => { if (window.scrollY >= s.offsetTop - 180) current = s.id; });
-    navLinks.forEach(l => { l.style.color = l.getAttribute('href') === `#${current}` ? 'var(--cyan)' : ''; });
-}, { passive: true });
+    let activeLink = null;
+    navLinks.forEach(l => {
+        const isActive = l.getAttribute('href') === `#${current}`;
+        l.style.color = isActive ? 'var(--cyan)' : '';
+        if (isActive) activeLink = l;
+    });
+    if (activeLink) moveIndicatorTo(activeLink);
+    else if (navIndicator) navIndicator.style.opacity = '0';
+}
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+window.addEventListener('resize', updateActiveNav, { passive: true });
+window.addEventListener('load', updateActiveNav);
+
+navLinks.forEach(l => {
+    l.addEventListener('mouseenter', () => moveIndicatorTo(l));
+});
+navLinksList?.addEventListener('mouseleave', updateActiveNav);
 
 /* ── Hero Parallax ── */
 const heroContent = document.querySelector('.hero-content');

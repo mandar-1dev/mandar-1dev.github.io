@@ -32,13 +32,14 @@
         <div class="nav-logo">
             <span class="logo-bracket">&lt;</span>MS<span class="logo-bracket">/&gt;</span>
         </div>
-        <ul class="nav-links">
+        <ul class="nav-links" id="navLinksList">
             <li><a href="#about" class="nav-link">About</a></li>
             <li><a href="#skills" class="nav-link">Skills</a></li>
             <li><a href="#experience" class="nav-link">Experience</a></li>
             <li><a href="#projects" class="nav-link">Projects</a></li>
             <li><a href="#education" class="nav-link">Education</a></li>
             <li><a href="#contact" class="nav-link">Contact</a></li>
+            <span class="nav-indicator" id="navIndicator"></span>
         </ul>
         <div class="nav-status">
             <span class="status-dot"></span>
@@ -129,7 +130,7 @@
                     </p>
                     <div class="about-stats">
                         <div class="stat-item">
-                            <span class="stat-num" data-count="11">0</span>
+                            <span class="stat-num" data-count="10">0</span>
                             <span class="stat-label">Projects</span>
                         </div>
                         <div class="stat-item">
@@ -137,7 +138,7 @@
                             <span class="stat-label">Tech Stacks</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-num" data-count="841" data-suffix="">8.68</span>
+                            <span class="stat-num" data-count="868" data-suffix="">8.68</span>
                             <span class="stat-label">CGPA</span>
                         </div>
                     </div>
@@ -341,7 +342,7 @@
                         <div class="project-badges"><span class="badge">Go</span><span class="badge">Fintech</span>
                         </div>
                     </div>
-                    <h3 class="project-title">CoreBank —<br />Banking Simulation Platform</h3>
+                    <h3 class="project-title">FinBank-Core —<br />Banking Simulation Platform</h3>
                     <p class="project-desc">Built a banking simulation backend from scratch in Go, using raw
                         database/sql against MySQL (no ORM) to model accounts, transactions, and balances with
                         real consistency guarantees. Designed as a fully tested, explainable systems project.</p>
@@ -349,7 +350,7 @@
                         <span class="pstag">Go</span><span class="pstag">MySQL</span><span
                             class="pstag">database/sql</span><span class="pstag">REST API</span>
                     </div>
-                    <div class="project-footer"><a href="https://github.com/mandar-1dev" target="_blank"
+                    <div class="project-footer"><a href="https://github.com/mandar-1dev/finbank-core" target="_blank"
                             class="proj-link">View on GitHub →</a></div>
                 </div>
 
@@ -357,25 +358,19 @@
                     <div class="project-num">02</div>
                     <div class="project-glow"></div>
                     <div class="project-header">
-                        <div class="project-icon">✈️</div>
-                        <div class="project-badges"><span class="badge">Digital Twin</span><span class="badge">ML</span>
+                        <div class="project-icon">💸</div>
+                        <div class="project-badges"><span class="badge">Go</span><span class="badge">Payments</span>
                         </div>
                     </div>
-                    <h3 class="project-title">Intelligent Airport Operations<br />&amp; Digital Twin Platform</h3>
-                    <p class="project-desc">Enterprise-style airport management system simulating end-to-end
-                        operations — check-in, baggage handling, takeoff and landing — with AI-based scheduling,
-                        predictive analytics, and real-time monitoring. Digital twin architecture with live data
-                        pipelines and anomaly detection reduced average ground delay by 35% in simulation. Modular
-                        microservices for scheduling, gate assignment, and predictive maintenance with a
-                        React-based real-time control dashboard.</p>
+                    <h3 class="project-title">PayFlow —<br />Fintech Payments Backend</h3>
+                    <p class="project-desc">Backend service modeling a payments processing pipeline — transaction
+                        creation, status tracking, and ledger consistency — built with an emphasis on correctness
+                        and clean API design over a raw database layer.</p>
                     <div class="project-stack">
-                        <span class="pstag">Python</span><span class="pstag">Streamlit</span><span
-                            class="pstag">SQLite</span><span class="pstag">Pandas</span><span
-                            class="pstag">NumPy</span><span class="pstag">Plotly</span><span
-                            class="pstag">scikit-learn</span><span class="pstag">FastAPI</span><span class="pstag">Redis
-                            pub/sub</span>
+                        <span class="pstag">Go</span><span class="pstag">MySQL</span><span class="pstag">REST
+                            API</span><span class="pstag">Fintech</span>
                     </div>
-                    <div class="project-footer"><a href="https://github.com/mandar-1dev" target="_blank"
+                    <div class="project-footer"><a href="https://github.com/mandar-1dev/PayFlow" target="_blank"
                             class="proj-link">View on GitHub →</a></div>
                 </div>
 
@@ -396,12 +391,59 @@
                             class="pstag">LangGraph</span><span class="pstag">Redis</span><span class="pstag">Vector
                             DB</span><span class="pstag">Docker</span><span class="pstag">React</span>
                     </div>
-                    <div class="project-footer"><a href="https://github.com/mandar-1dev" target="_blank"
-                            class="proj-link">View on GitHub →</a></div>
+                    <div class="project-footer"><a href="https://github.com/mandar-1dev/ai-multi-agent-os"
+                            target="_blank" class="proj-link">View on GitHub →</a></div>
                 </div>
 
                 <div class="project-card reveal-up" data-tilt>
                     <div class="project-num">04</div>
+                    <div class="project-glow"></div>
+                    <div class="project-header">
+                        <div class="project-icon">🧠</div>
+                        <div class="project-badges"><span class="badge">RAG</span><span class="badge">Knowledge
+                                OS</span></div>
+                    </div>
+                    <h3 class="project-title">AI Memory Engine &amp;<br />Personal Knowledge OS</h3>
+                    <p class="project-desc">Developed an AI memory engine capable of semantic search, long-term context
+                        retention, and personalized knowledge retrieval using vector embeddings and retrieval-augmented
+                        generation (RAG) pipelines, achieving context-aware response accuracy improvements.</p>
+                    <div class="project-stack">
+                        <span class="pstag">Python</span><span class="pstag">Vector DBs</span><span
+                            class="pstag">RAG</span><span class="pstag">FastAPI</span><span
+                            class="pstag">PostgreSQL</span><span class="pstag">Redis</span>
+                    </div>
+                    <div class="project-footer"><a href="https://github.com/mandar-1dev/ai-memory-engine"
+                            target="_blank" class="proj-link">View on GitHub →</a></div>
+                </div>
+
+                <div class="project-card reveal-up" data-tilt>
+                    <div class="project-num">05</div>
+                    <div class="project-glow"></div>
+                    <div class="project-header">
+                        <div class="project-icon">✈️</div>
+                        <div class="project-badges"><span class="badge">Digital Twin</span><span class="badge">ML</span>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Intelligent Airport Operations<br />&amp; Digital Twin Platform</h3>
+                    <p class="project-desc">Enterprise-style airport management system simulating end-to-end
+                        operations — check-in, baggage handling, takeoff and landing — with AI-based scheduling,
+                        predictive analytics, and real-time monitoring. Digital twin architecture with live data
+                        pipelines and anomaly detection reduced average ground delay by 35% in simulation. Modular
+                        microservices for scheduling, gate assignment, and predictive maintenance with a
+                        React-based real-time control dashboard.</p>
+                    <div class="project-stack">
+                        <span class="pstag">Python</span><span class="pstag">Streamlit</span><span
+                            class="pstag">SQLite</span><span class="pstag">Pandas</span><span
+                            class="pstag">NumPy</span><span class="pstag">Plotly</span><span
+                            class="pstag">scikit-learn</span><span class="pstag">FastAPI</span><span class="pstag">Redis
+                            pub/sub</span>
+                    </div>
+                    <div class="project-footer"><a href="https://github.com/mandar-1dev/Airport-Management"
+                            target="_blank" class="proj-link">View on GitHub →</a></div>
+                </div>
+
+                <div class="project-card reveal-up" data-tilt>
+                    <div class="project-num">06</div>
                     <div class="project-glow"></div>
                     <div class="project-header">
                         <div class="project-icon">🎤</div>
@@ -419,33 +461,12 @@
                             class="pstag">PostgreSQL</span><span class="pstag">Whisper AI</span><span
                             class="pstag">Docker</span>
                     </div>
-                    <div class="project-footer"><a href="https://github.com/mandar-1dev" target="_blank"
-                            class="proj-link">View on GitHub →</a></div>
+                    <div class="project-footer"><a href="https://github.com/mandar-1dev/Smart-Interviewer"
+                            target="_blank" class="proj-link">View on GitHub →</a></div>
                 </div>
 
                 <div class="project-card reveal-up" data-tilt>
-                    <div class="project-num">05</div>
-                    <div class="project-glow"></div>
-                    <div class="project-header">
-                        <div class="project-icon">🧠</div>
-                        <div class="project-badges"><span class="badge">RAG</span><span class="badge">Knowledge
-                                OS</span></div>
-                    </div>
-                    <h3 class="project-title">AI Memory Engine &amp;<br />Personal Knowledge OS</h3>
-                    <p class="project-desc">Developed an AI memory engine capable of semantic search, long-term context
-                        retention, and personalized knowledge retrieval using vector embeddings and retrieval-augmented
-                        generation (RAG) pipelines, achieving context-aware response accuracy improvements.</p>
-                    <div class="project-stack">
-                        <span class="pstag">Python</span><span class="pstag">Vector DBs</span><span
-                            class="pstag">RAG</span><span class="pstag">FastAPI</span><span
-                            class="pstag">PostgreSQL</span><span class="pstag">Redis</span>
-                    </div>
-                    <div class="project-footer"><a href="https://github.com/mandar-1dev" target="_blank"
-                            class="proj-link">View on GitHub →</a></div>
-                </div>
-
-                <div class="project-card reveal-up" data-tilt>
-                    <div class="project-num">06</div>
+                    <div class="project-num">07</div>
                     <div class="project-glow"></div>
                     <div class="project-header">
                         <div class="project-icon">📷</div>
@@ -461,12 +482,12 @@
                             class="pstag">NumPy</span><span class="pstag">Pandas</span><span class="pstag">Report
                             Gen</span>
                     </div>
-                    <div class="project-footer"><a href="https://github.com/mandar-1dev" target="_blank"
-                            class="proj-link">View on GitHub →</a></div>
+                    <div class="project-footer"><a href="https://github.com/mandar-1dev/smart-attendence-taker"
+                            target="_blank" class="proj-link">View on GitHub →</a></div>
                 </div>
 
                 <div class="project-card reveal-up" data-tilt>
-                    <div class="project-num">07</div>
+                    <div class="project-num">08</div>
                     <div class="project-glow"></div>
                     <div class="project-header">
                         <div class="project-icon">📄</div>
@@ -481,30 +502,11 @@
                         <span class="pstag">Python</span><span class="pstag">NLP</span><span
                             class="pstag">spaCy</span><span class="pstag">NLTK</span><span class="pstag">FastAPI</span>
                     </div>
-                    <div class="project-footer"><a href="https://github.com/mandar-1dev" target="_blank"
+                    <div class="project-footer"><a href="https://github.com/mandar-1dev/resume-analyzer" target="_blank"
                             class="proj-link">View on GitHub →</a></div>
                 </div>
 
-                <div class="project-card reveal-up" data-tilt>
-                    <div class="project-num">08</div>
-                    <div class="project-glow"></div>
-                    <div class="project-header">
-                        <div class="project-icon">💰</div>
-                        <div class="project-badges"><span class="badge">Finance</span><span
-                                class="badge">Analytics</span></div>
-                    </div>
-                    <h3 class="project-title">Personal Finance &amp;<br />Expense Tracker</h3>
-                    <p class="project-desc">Tracks daily expenses and categorizes spending patterns with visual
-                        analytics. Provides actionable insights and trend analysis to support smarter personal financial
-                        planning decisions.</p>
-                    <div class="project-stack">
-                        <span class="pstag">Python</span><span class="pstag">Pandas</span><span
-                            class="pstag">Matplotlib</span><span class="pstag">SQLite</span><span
-                            class="pstag">Dashboard</span>
-                    </div>
-                    <div class="project-footer"><a href="https://github.com/mandar-1dev" target="_blank"
-                            class="proj-link">View on GitHub →</a></div>
-                </div>
+
 
                 <div class="project-card reveal-up" data-tilt>
                     <div class="project-num">09</div>
@@ -523,7 +525,7 @@
                             class="pstag">JavaScript</span><span class="pstag">SQLite</span><span
                             class="pstag">Chatbot</span>
                     </div>
-                    <div class="project-footer"><a href="https://github.com/mandar-1dev" target="_blank"
+                    <div class="project-footer"><a href="https://github.com/mandar-1dev/smart-examiner" target="_blank"
                             class="proj-link">View on GitHub →</a></div>
                 </div>
 
@@ -543,30 +545,11 @@
                         <span class="pstag">Python</span><span class="pstag">Generative AI</span><span
                             class="pstag">Manim</span><span class="pstag">PIL</span><span class="pstag">API</span>
                     </div>
-                    <div class="project-footer"><a href="https://github.com/mandar-1dev" target="_blank"
-                            class="proj-link">View on GitHub →</a></div>
+                    <div class="project-footer"><a href="https://github.com/mandar-1dev/animation-creator"
+                            target="_blank" class="proj-link">View on GitHub →</a></div>
                 </div>
 
-                <div class="project-card reveal-up" data-tilt>
-                    <div class="project-num">11</div>
-                    <div class="project-glow"></div>
-                    <div class="project-header">
-                        <div class="project-icon">📚</div>
-                        <div class="project-badges"><span class="badge">Productivity</span><span class="badge">Student
-                                Tool</span></div>
-                    </div>
-                    <h3 class="project-title">Smart Study<br />Planner App</h3>
-                    <p class="project-desc">Helps students organize study schedules, set smart reminders, and track
-                        learning progress over time. Built with task management and productivity features to improve
-                        student time management.</p>
-                    <div class="project-stack">
-                        <span class="pstag">Python</span><span class="pstag">React</span><span
-                            class="pstag">SQLite</span><span class="pstag">FastAPI</span><span
-                            class="pstag">Notifications</span>
-                    </div>
-                    <div class="project-footer"><a href="https://github.com/mandar-1dev" target="_blank"
-                            class="proj-link">View on GitHub →</a></div>
-                </div>
+                
 
             </div>
         </div>
@@ -641,6 +624,13 @@
         <p>Designed &amp; Built by <span class="footer-name">Mandar Suryavanshi</span></p>
         <p class="footer-sub">© 2026 · Pune, India</p>
     </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Scroll to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+    </button>
 
     <script src="script.js"></script>
 </body>
